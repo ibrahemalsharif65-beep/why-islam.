@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Islam - Understanding the Faith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #1a1a2e;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #c9a84c;
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c9a84c;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            background: #1a1a2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #c9a84c;
+            display: block;
+            font-size: 1.3em;
+        }
+
+        .hero p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-quote {
+            color: #c9a84c;
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            border: 2px solid rgba(201,168,76,0.3);
+            border-radius: 8px;
+        }
+
+        .hero-quote small {
+            display: block;
+            margin-top: 0.5rem;
+            color: rgba(201,168,76,0.7);
+        }
+
+        .scroll-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #c9a84c;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #c9a84c;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .scroll-btn:hover {
+            background: #c9a84c;
+            color: #1a1a2e;
+        }
+
+        /* ========== SECTION BASE ========== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: #c9a84c;
+            color: #1a1a2e;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== PARTITION CARDS ========== */
+        .partition {
+            background: #fff;
+            border: 3px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .partition:hover {
+            border-color: #1a5f4a;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .partition-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .partition-icon {
+            width: 60px;
+            height: 60px;
+            background: #1a5f4a;
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .partition-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .partition-body {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .partition-body p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: #f8f6f0;
+            border-left: 4px solid #c9a84c;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-weight: 500;
+        }
+
+        /* ========== ALTERNATING BACKGROUNDS ========== */
+        .bg-white { background: #fff; }
+        .bg-cream { background: #faf8f3; }
+        .bg-dark { background: #1a1a2e; color: #fff; }
+        .bg-green { background: #1a5f4a; color: #fff; }
+
+        .bg-dark .partition,
+        .bg-green .partition {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .bg-dark .partition:hover,
+        .bg-green .partition:hover {
+            border-color: #c9a84c;
+        }
+
+        .bg-dark .partition-title,
+        .bg-green .partition-title {
+            color: #fff;
+        }
+
+        .bg-dark .partition-body,
+        .bg-green .partition-body {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .bg-dark .partition-header,
+        .bg-green .partition-header {
+            border-bottom-color: rgba(255,255,255,0.2);
+        }
+
+        .bg-dark .section-header p,
+        .bg-green .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ========== VALUES GRID ========== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: #c9a84c;
+        }
+
+        .value-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #c9a84c;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        /* ========== FACTS ROWS ========== */
+        .fact-block {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+        }
+
+        .fact-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .fact-visual {
+            flex: 0 0 200px;
+            height: 200px;
+            background: #1a5f4a;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            flex-shrink: 0;
+        }
+
+        .fact-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .fact-text p {
+            color: #555;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1a5f4a;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .fact-block,
+            .fact-block:nth-child(even) {
+                flex-direction: column;
+            }
+            .fact-visual {
+                width: 100%;
+                flex: none;
+            }
+        }
+
+        /* ========== SHARED VALUES ========== */
+        .shared-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .shared-pill {
+            background: #fff;
+            color: #1a5f4a;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 3px solid #1a5f4a;
+            transition: all 0.3s;
+        }
+
+        .shared-pill:hover {
+            background: #1a5f4a;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* ========== FAQ ========== */
+        .faq-item {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf8f3;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f0ece3;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #c9a84c;
+            font-weight: 800;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .faq-answer p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .footer-quote {
+            color: #c9a84c;
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .footer-note {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #c9a84c;
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Why Islam</a>
+            <ul class="nav-links">
+                <li><a href="#meaning">Meaning</a></li>
+                <li><a href="#pillars">Pillars</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#facts">Facts</a></li>
+                <li><a href="#common">Common</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Understanding <span>Why Islam</span></h1>
+            <p>A clear, simple guide to understanding one of the world's major faiths</p>
+            <div class="hero-quote">
+                "O mankind, We created you from male and female and made you into nations and tribes so that you may know one another."
+                <small>— Quran 49:13</small>
+            </div>
+            <a href="#meaning" class="scroll-btn">Start Exploring ↓</a>
+        </div>
+    </section>
+
+    <!-- SECTION 1: WHAT ISLAM MEANS -->
+    <div class="bg-white">
+        <div class="section" id="meaning">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2>What "Islam" Actually Means</h2>
+                <p>The word and its true definition</p>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">☪️</div>
+                    <div class="partition-title">Peaceful Submission</div>
+                </div>
+                <div class="partition-body">
+                    <p><strong>Islam</strong> comes from the Arabic root <em>S-L-M</em>, meaning <strong>peace, purity, and submission to God</strong>. The same root gives us "salaam" (peace) in Arabic and "shalom" in Hebrew.</p>
+                    <div class="highlight-box">
+                        A Muslim is literally "one who submits to God in peace." The greeting <em>As-salamu alaykum</em> means "Peace be upon you."
+                    </div>
+                    <p>It is not named after a person (like Christianity or Buddhism), but after a universal concept: achieving inner and outer peace through devotion to the Creator.</p>
+                </div>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">📖</div>
+                    <div class="partition-title">The Quran</div>
+                </div>
+                <div class="partition-body">
+                    <p>The Quran is the holy book of Islam. Muslims believe it is the <strong>literal word of God</strong> revealed to Prophet Muhammad over 23 years through the angel Gabriel.</p>
+                    <p>It is written in classical Arabic and has remained unchanged for over 1,400 years. The Quran emphasizes:</p>
+                    <div class="highlight-box">
+                        Justice • Mercy • Knowledge • Equality • Stewardship of Earth
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: THE FIVE PILLARS -->
+    <div class="bg-cream">
+        <div class="section" id="pillars">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2>The Five Pillars</h2>
+                <p>The foundation of Muslim practice</p>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">1️⃣</div>
+                    <div class="partition-title">Shahada — Declaration of Faith</div>
+                </div>
+                <div class="partition-body">
+                    <p>"There is no god but God, and Muhammad is His messenger." This simple statement is the entry point to Islam. It affirms monotheism and accepts Muhammad as the final prophet in a long line including Abraham, Moses, and Jesus.</p>
+                </div>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">2️⃣</div>
+                    <div class="partition-title">Salah — Prayer</div>
+                </div>
+                <div class="partition-body">
+                    <p>Muslims pray <strong>5 times daily</strong>: at dawn, noon, afternoon, sunset, and night. Prayer involves physical postures (standing, bowing, prostrating) facing the Kaaba in Mecca. It serves as a spiritual reset throughout the day, fostering discipline and mindfulness.</p>
+                </div>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">3️⃣</div>
+                    <div class="partition-title">Zakat — Charity</div>
+                </div>
+                <div class="partition-body">
+                    <p>Muslims who can afford it donate <strong>2.5% of their savings</strong> annually to the poor and needy. This is not optional generosity—it is a religious obligation. It purifies wealth and reduces inequality in society.</p>
+                </div>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">4️⃣</div>
+                    <div class="partition-title">Sawm — Fasting</div>
+                </div>
+                <div class="partition-body">
+                    <p>During the month of <strong>Ramadan</strong>, Muslims fast from dawn to sunset—no food, drink, or smoking. It builds empathy for the hungry, self-discipline, and gratitude. It ends with Eid al-Fitr, a major celebration of community and charity.</p>
+                </div>
+            </div>
+
+            <div class="partition">
+                <div class="partition-header">
+                    <div class="partition-icon">5️⃣</div>
+                    <div class="partition-title">Hajj — Pilgrimage</div>
+                </div>
+                <div class="partition-body">
+                    <p>Every Muslim who is able must visit Mecca <strong>once in their lifetime</strong>. Pilgrims wear simple white cloths to erase all markers of wealth, status, or nationality. Over 2 million people from every country perform Hajj together in equality.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: CORE VALUES -->
+    <div class="bg-green">
+        <div class="section" id="values">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2>Core Values of Islam</h2>
+                <p>Principles that guide Muslim life</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-number">01</div>
+                    <h3>Justice (Adl)</h3>
+                    <p>Stand firm for justice, even against yourself or your family. The Quran commands believers to be witnesses for justice in all circumstances.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-number">02</div>
+                    <h3>Compassion (Rahma)</h3>
+                    <p>God calls Himself "The Most Merciful." Muslims are taught to show mercy to all creation, following the Prophet's example of kindness to everyone.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-number">03</div>
+                    <h3>Knowledge (Ilm)</h3>
+                    <p>"Seeking knowledge is obligatory upon every Muslim." Islam places immense value on education, critical thinking, and scientific inquiry.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-number">04</div>
+                    <h3>Charity (Sadaqah)</h3>
+                    <p>Beyond the obligatory Zakat, voluntary charity is highly encouraged. The Prophet said: "Charity does not decrease wealth."</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-number">05</div>
+                    <h3>Human Dignity</h3>
+                    <p>"We have honored the children of Adam." Every human being has inherent dignity regardless of race, wealth, or background.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-number">06</div>
+                    <h3>Stewardship</h3>
+                    <p>Humans are trustees (khalifah) of the Earth. Wastefulness is condemned. Environmental care is a religious duty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: CLARIFYING MISCONCEPTIONS -->
+    <div class="bg-white">
+        <div class="section" id="facts">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2>Clarifying Misconceptions</h2>
+                <p>Common questions answered with facts</p>
+            </div>
+
+            <div class="fact-block">
+                <div class="fact-visual">☮️</div>
+                <div class="fact-text">
+                    <span class="tag">PEACE</span>
+                    <h3>Islam Literally Means Peace</h3>
+                    <p>The Arabic root <em>salam</em> (peace) is shared with Hebrew <em>shalom</em>. The vast majority of the world's 1.9 billion Muslims live peacefully, practice their faith privately, and contribute positively to their communities.</p>
+                    <p>Like any major religion, Islam has been interpreted in diverse ways across cultures and history. The core text emphasizes peace, justice, and mercy.</p>
+                </div>
+            </div>
+
+            <div class="fact-block">
+                <div class="fact-visual">👩‍🎓</div>
+                <div class="fact-text">
+                    <span class="tag">WOMEN</span>
+                    <h3>Women's Rights in Islam</h3>
+                    <p>Islam granted women <strong>property rights, inheritance, and divorce rights</strong> over 1,400 years ago—centuries before Western women gained these rights.</p>
+                    <p>The first person to accept Islam was a woman (Khadijah). The world's first university was founded by a Muslim woman (Fatima al-Fihri) in Morocco in 859 CE. Many Muslim countries have had female heads of state.</p>
+                    <p>Cultural practices in some regions should not be confused with Islamic teachings, which emphasize education and dignity for all.</p>
+                </div>
+            </div>
+
+            <div class="fact-block">
+                <div class="fact-visual">🤝</div>
+                <div class="fact-text">
+                    <span class="tag">INTERFAITH</span>
+                    <h3>Relations with Other Faiths</h3>
+                    <p>The Quran calls Jews and Christians <strong>"People of the Book"</strong> and states <em>"There is no compulsion in religion."</em></p>
+                    <p>Medieval Spain under Muslim rule (Al-Andalus) was famous for religious tolerance. Muslim scholars preserved ancient Greek texts that later fueled the European Renaissance.</p>
+                </div>
+            </div>
+
+            <div class="fact-block">
+                <div class="fact-visual">🧠</div>
+                <div class="fact-text">
+                    <span class="tag">SCIENCE</span>
+                    <h3>Islam and Science</h3>
+                    <p>Islamic civilization produced pioneering scientists whose work laid foundations for modern science.</p>
+                    <p><strong>Al-Khwarizmi</strong> invented algebra and algorithms (his name is the origin of the word). <strong>Ibn Sina's</strong> medical encyclopedia was used in Europe for centuries. Muslim astronomers calculated Earth's circumference with remarkable accuracy.</p>
+                    <p>The Quran encourages observing nature: <em>"In the creation of the heavens and the earth are signs for those who reason."</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: COMMON GROUND -->
+    <div class="bg-cream">
+        <div class="section" id="common">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2>Shared Values</h2>
+                <p>What Islam shares with Western civilization</p>
+            </div>
+
+            <p style="text-align: center; color: #555; font-size: 1.1rem; margin-bottom: 2rem;">
+                Despite differences, Islam and Western traditions share fundamental values that form the basis for mutual respect:
+            </p>
+
+            <div class="shared-grid">
+                <div class="shared-pill">🕊️ Peace</div>
+                <div class="shared-pill">⚖️ Justice</div>
+                <div class="shared-pill">❤️ Compassion</div>
+                <div class="shared-pill">👨‍👩‍👧‍👦 Family</div>
+                <div class="shared-pill">📚 Education</div>
+                <div class="shared-pill">🤝 Community</div>
+                <div class="shared-pill">🙏 Spirituality</div>
+                <div class="shared-pill">🌱 Environment</div>
+            </div>
+
+            <p style="text-align: center; margin-top: 3rem; font-style: italic; color: #666;">
+                "We may have different religions, different languages, different colored skin,<br>but we all belong to one human race."
+                <br><strong style="color: #1a5f4a;">— Kofi Annan</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- SECTION 6: FAQ -->
+    <div class="bg-white">
+        <div class="section" id="faq">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Honest answers to common questions</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What do Muslims believe about Jesus?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Muslims deeply revere Jesus (Isa in Arabic) as one of the greatest prophets. They believe in his virgin birth, his miracles, and that he will return. The main difference is that Muslims do not believe Jesus is divine or the son of God—he is considered a mighty messenger of God. The Quran mentions Jesus by name 25 times with titles of honor like "Messiah" and "Word of God."</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is Sharia law?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sharia literally means "the way" or "path to water." It is a broad framework of moral and legal guidance derived from the Quran and the Prophet's teachings, similar to Jewish Halakha or Catholic Canon Law. It includes personal ethics, family matters, and business ethics. Like any legal tradition, it has been interpreted differently across cultures. Most Muslim-majority countries have hybrid legal systems combining civil law with elements of Sharia.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do Muslims support terrorism?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely not. Terrorism is explicitly forbidden in Islam. The Quran states that killing one innocent person is like killing all of humanity, and saving one is like saving all of humanity (5:32). Extremist groups represent a radical fringe rejected by the vast majority of Muslims. Pew Research consistently shows Muslims worldwide overwhelmingly reject violence against civilians. Muslim communities are often the primary victims of terrorist groups.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Why do Muslim women wear hijab?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The hijab is a personal choice for most Muslim women, worn as an expression of faith, identity, and modesty. Many describe it as liberating—focusing attention on their intellect and character rather than physical appearance. While some countries mandate it and others ban it, most Muslim women worldwide make their own choice. The Quran encourages modesty for both men and women. Many Muslim women who wear hijab are highly educated professionals, athletes, and leaders.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the difference between Sunni and Shia?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sunni and Shia are the two main branches, sharing the same Quran, core beliefs, and pillars of faith. The division originated as a political dispute about leadership after the Prophet's death in 632 CE, not a theological split. Both believe in the same God, the same Prophet, and the same Quran. They pray the same way, fast the same month, and perform the same pilgrimage. Differences are mainly in certain legal interpretations.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How can I learn more or meet Muslims?
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Most mosques welcome visitors and offer open houses. Many universities have Muslim Student Associations that host interfaith events. Organizations like ISNA and local interfaith councils can connect you with resources. Reading books by Muslim authors offers authentic perspectives. The key is approaching with genuine curiosity and respect, just as you would with any other culture or faith.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-quote">
+            "The best among you are those who bring the most benefit to others."
+        </div>
+        <p class="footer-note">
+            This website is dedicated to fostering understanding, respect, and dialogue between cultures.
+        </p>
+        <div class="footer-links">
+            <a href="#meaning">Meaning</a>
+            <a href="#pillars">Pillars</a>
+            <a href="#values">Values</a>
+            <a href="#facts">Facts</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        <div class="copyright">
+            <p>Why Islam — Understanding Through Knowledge</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+</html>
